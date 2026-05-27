@@ -3,114 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Raq Database</title>
+<title>Wheel Spin</title>
 
 <style>
 body{
     margin:0;
-    font-family:Arial, sans-serif;
     background:#0d0d0d;
     color:white;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
 }
 
-header{
-    background:#111;
-    padding:20px;
-    text-align:center;
-    border-bottom:2px solid red;
+#wheel{
+    width:400px;
+    height:400px;
+    border-radius:50%;
+    border:10px solid red;
+    position:relative;
+    overflow:hidden;
+    transition:5s ease-out;
 }
 
-header h1{
-    color:red;
-    margin:0;
+.slice{
+    position:absolute;
+    width:50%;
+    height:50%;
+    transform-origin:100% 100%;
+    clip-path:polygon(100% 100%,0 100%,100% 0);
 }
 
-.search-box{
-    text-align:center;
-    margin:20px;
-}
-
-.search-box input{
-    width:300px;
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    background:#1a1a1a;
+button{
+    margin-top:30px;
+    padding:15px 40px;
+    background:red;
     color:white;
+    border:none;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
 }
 
-.container{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-    padding:20px;
-}
-
-.card{
-    background:#151515;
-    border:1px solid #222;
-    border-radius:12px;
-    padding:20px;
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:translateY(-5px);
-    border-color:red;
-    box-shadow:0 0 15px rgba(255,0,0,0.5);
-}
-
-.tier{
-    color:red;
-    font-weight:bold;
+.pointer{
+    width:0;
+    height:0;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-top:40px solid white;
     margin-bottom:10px;
-}
-
-.stat{
-    margin:5px 0;
-    color:#ccc;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>The Raq Database</h1>
-    <p>Roleplay Server Information</p>
-</header>
+<div class="pointer"></div>
 
-<div class="search-box">
-    <input type="text" placeholder="Search...">
-</div>
+<div id="wheel"></div>
 
-<div class="container">
+<button onclick="spin()">SPIN</button>
 
-    <div class="card">
-        <div class="tier">Tier 1</div>
-        <h2>Interceptor</h2>
-        <div class="stat">Speed: 9/10</div>
-        <div class="stat">Handling: 8/10</div>
-        <div class="stat">Rarity: Rare</div>
-    </div>
+<script>
+const wheel = document.getElementById("wheel");
 
-    <div class="card">
-        <div class="tier">Tier 2</div>
-        <h2>Street Racer</h2>
-        <div class="stat">Speed: 7/10</div>
-        <div class="stat">Handling: 9/10</div>
-        <div class="stat">Rarity: Common</div>
-    </div>
+const prizes = [
+    "100K",
+    "Car",
+    "VIP",
+    "Nothing",
+    "50K",
+    "Mystery"
+];
 
-    <div class="card">
-        <div class="tier">Tier 3</div>
-        <h2>Heavy SUV</h2>
-        <div class="stat">Speed: 5/10</div>
-        <div class="stat">Handling: 6/10</div>
-        <div class="stat">Rarity: Epic</div>
-    </div>
+const colors = [
+    "#ff0000",
+    "#990000",
+    "#cc0000",
+    "#660000",
+    "#ff3333",
+    "#b30000"
+];
 
-</div>
+const sliceDeg = 360 / prizes.length;
+
+for(let i=0;i<prizes.length;i++){
+
+    const slice = document.createElement("div");
+    slice.className = "slice";
+
+    slice.style.background = colors[i];
+    slice.style.transform =
+        `rotate(${i * sliceDeg}deg) skewY(${90 - sliceDeg}deg)`;
+
+    wheel.appendChild(slice);
+}
+
+let rotation = 0;
+
+function spin(){
+
+    const extra = Math.floor(Math.random()*360);
+
+    rotation += 1440 + extra;
+
+    wheel.style.transform = `rotate(${rotation}deg)`;
+}
+</script>
 
 </body>
 </html>
